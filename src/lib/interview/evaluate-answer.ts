@@ -64,6 +64,17 @@ export function decideFollowUp(input: {
     };
   }
 
+  // 用户请求跳题 / 换方向
+  if (/换一[个道]|下一[题道个]|不想答|不会答|换个话题|换个问题|重新出|pass/i.test(answer.trim())) {
+    if (shouldEndPhase(state, strategy)) {
+      const np = nextPhase(state.current_phase);
+      return np
+        ? { action: "next_phase", reason: "user_skip_phase_complete" }
+        : { action: "end_interview", reason: "user_skip_final" };
+    }
+    return { action: "next_topic", reason: "user_skip_question" };
+  }
+
   // 跳过
   if (/^跳过$|^不知道$|^没有/.test(answer.trim())) {
     if (shouldEndPhase(state, strategy)) {
@@ -106,21 +117,23 @@ export function decideFollowUp(input: {
 
   // insufficient
   if (quality.overall_quality === "insufficient") {
-    if (state.follow_up_count < 2) {
-      return {
-        action: "follow_up",
-        reason: "insufficient_retry",
-        next_depth_layer: state.current_depth_layer,
-        follow_up_angle: "换角度引导",
-      };
+    // 已追问 ≥1 次仍不足 → 换题（阶段结束则切 phase / 结束）
+    if (state.follow_up_count >= 1) {
+      if (shouldEndPhase(state, strategy)) {
+        const np = nextPhase(state.current_phase);
+        return np
+          ? { action: "next_phase", reason: "insufficient_phase_done" }
+          : { action: "end_interview", reason: "insufficient_end" };
+      }
+      return { action: "next_topic", reason: "insufficient_max_retry" };
     }
-    if (shouldEndPhase(state, strategy)) {
-      const np = nextPhase(state.current_phase);
-      return np
-        ? { action: "next_phase", reason: "insufficient_phase_done" }
-        : { action: "end_interview", reason: "insufficient_end" };
-    }
-    return { action: "next_topic", reason: "insufficient_max_retry" };
+    // 首次 / 第二次 insufficient → 同层追问
+    return {
+      action: "follow_up",
+      reason: "insufficient_retry",
+      next_depth_layer: state.current_depth_layer,
+      follow_up_angle: "换角度引导",
+    };
   }
 
   // weak → 加深

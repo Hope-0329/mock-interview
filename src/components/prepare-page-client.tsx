@@ -77,14 +77,56 @@ export function PreparePageClient({ accessToken }: { accessToken: string }) {
 
   if (!data) {
     return (
-      <div className="space-y-4 animate-pulse">
-        <div className="h-4 w-1/3 rounded bg-muted" />
-        <div className="h-2 rounded bg-muted" />
+      <div className="space-y-6">
+        <div className="space-y-2">
+          <div className="h-4 w-24 animate-shimmer rounded-lg" />
+          <div className="h-6 w-48 animate-shimmer rounded-lg" />
+        </div>
+        <div className="space-y-4 rounded-2xl border border-slate-200 p-6">
+          <div className="h-2 w-full animate-shimmer rounded-full" />
+          <div className="h-4 w-2/3 animate-shimmer rounded-lg" />
+          <div className="grid grid-cols-2 gap-3">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="h-5 animate-shimmer rounded-lg" />
+            ))}
+          </div>
+        </div>
       </div>
     );
   }
 
   const isReady = data.ready || data.status === "READY";
+
+  const matchContent = data.matchSummary && (
+    <div className="space-y-3">
+      <h3 className="text-base font-medium text-slate-800">匹配预览</h3>
+      {data.matchLevelPreview && (
+        <Badge variant="outline">
+          {MATCH_LABELS[data.matchLevelPreview] ?? data.matchLevelPreview}
+        </Badge>
+      )}
+      <p className="text-sm leading-relaxed text-slate-600">{data.matchSummary}</p>
+    </div>
+  );
+
+  const competencyContent = data.competencyPreview.length > 0 && (
+    <div className="space-y-3">
+      <h3 className="text-base font-medium text-slate-800">核心能力考察点</h3>
+      <div className="flex flex-wrap gap-2">
+        {data.competencyPreview.map((c) => (
+          <Badge
+            key={c.id}
+            variant={c.matchStatus === "matched" ? "default" : "outline"}
+          >
+            {c.name}
+            <span className="ml-1 opacity-60">
+              · {MATCH_STATUS_LABELS[c.matchStatus] ?? c.matchStatus}
+            </span>
+          </Badge>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <div className="space-y-8">
@@ -95,104 +137,89 @@ export function PreparePageClient({ accessToken }: { accessToken: string }) {
         </h1>
       </header>
 
-      <Card>
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base font-medium">
-            {isReady ? "分析完成" : "正在分析你的材料…"}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <Progress value={data.progressPercent} />
-          <p className="text-sm text-muted-foreground">
-            {isReady
-              ? "已生成面试策略，确认后即可开始"
-              : data.currentStep
-                ? `当前：${data.currentStep.label}`
-                : "排队中…"}
-            {" · "}
-            {data.progressPercent}%
-          </p>
-
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {data.tasks.map((t) => (
-              <li
-                key={t.step}
-                className="flex items-center gap-2 text-sm text-muted-foreground"
-              >
-                <span
-                  className={
-                    t.status === "COMPLETED"
-                      ? "text-success"
-                      : t.status === "RUNNING"
-                        ? "text-primary"
-                        : t.status === "FAILED"
-                          ? "text-red-600"
-                          : ""
-                  }
-                >
-                  {t.status === "COMPLETED"
-                    ? "✓"
-                    : t.status === "RUNNING"
-                      ? "●"
-                      : t.status === "FAILED"
-                        ? "✗"
-                        : "○"}
-                </span>
-                {t.label}
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
-
-      {data.matchSummary && (
+      {!isReady && (
         <Card>
           <CardHeader className="pb-3">
-            <CardTitle className="text-base font-medium">匹配预览</CardTitle>
+            <CardTitle className="text-base font-medium">
+              正在分析你的材料…
+            </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3">
-            {data.matchLevelPreview && (
-              <Badge variant="outline">
-                {MATCH_LABELS[data.matchLevelPreview] ?? data.matchLevelPreview}
-              </Badge>
-            )}
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              {data.matchSummary}
+          <CardContent className="space-y-4">
+            <Progress value={data.progressPercent} />
+            <p className="text-sm text-muted-foreground">
+              {data.currentStep
+                ? `当前：${data.currentStep.label}`
+                : "排队中…"}
+              {" · "}
+              {data.progressPercent}%
             </p>
+
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {data.tasks.map((t) => (
+                <li
+                  key={t.step}
+                  className="flex items-center gap-2 text-sm text-muted-foreground"
+                >
+                  <span
+                    className={
+                      t.status === "COMPLETED"
+                        ? "text-success"
+                        : t.status === "RUNNING"
+                          ? "text-primary"
+                          : t.status === "FAILED"
+                            ? "text-red-600"
+                            : ""
+                    }
+                  >
+                    {t.status === "COMPLETED"
+                      ? "✓"
+                      : t.status === "RUNNING"
+                        ? "●"
+                        : t.status === "FAILED"
+                          ? "✗"
+                          : "○"}
+                  </span>
+                  {t.label}
+                </li>
+              ))}
+            </ul>
           </CardContent>
         </Card>
       )}
 
-      {data.competencyPreview.length > 0 && (
-        <Card>
-          <CardHeader className="pb-3">
-            <CardTitle className="text-base font-medium">
-              核心能力考察点
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex flex-wrap gap-2">
-              {data.competencyPreview.map((c) => (
-                <Badge
-                  key={c.id}
-                  variant={
-                    c.matchStatus === "matched" ? "default" : "outline"
-                  }
-                >
-                  {c.name}
-                  <span className="ml-1 opacity-60">
-                    · {MATCH_STATUS_LABELS[c.matchStatus] ?? c.matchStatus}
-                  </span>
-                </Badge>
-              ))}
+      {isReady ? (
+        <div className="animate-fade-in-up overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-100 bg-brand-50/50 px-6 py-4">
+            <div className="flex items-center gap-2">
+              <span className="text-lg">✅</span>
+              <span className="text-sm font-semibold text-brand-700">
+                分析完成
+              </span>
             </div>
-          </CardContent>
-        </Card>
+          </div>
+          <div className="space-y-6 px-6 py-5">
+            {matchContent}
+            {competencyContent}
+          </div>
+        </div>
+      ) : (
+        <>
+          {matchContent && (
+            <Card>
+              <CardContent className="space-y-3 pt-6">{matchContent}</CardContent>
+            </Card>
+          )}
+          {competencyContent && (
+            <Card>
+              <CardContent className="pt-6">{competencyContent}</CardContent>
+            </Card>
+          )}
+        </>
       )}
 
       <Button
         size="lg"
-        className="w-full"
+        className="animate-breathe h-12 w-full rounded-xl bg-accent-500 font-semibold text-white hover:bg-accent-600"
         disabled={!isReady}
         onClick={() => router.push(`/session/${accessToken}/interview`)}
       >

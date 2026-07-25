@@ -8,7 +8,7 @@ export default async function PreparePage({ params }: PageProps) {
   const { accessToken } = await params;
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col px-6 py-16">
+    <main className="mx-auto max-w-3xl px-4 py-6">
       <PreparePageClient accessToken={accessToken} />
     </main>
   );

@@ -8,7 +8,7 @@ export default async function InterviewPage({ params }: PageProps) {
   const { accessToken } = await params;
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-3xl flex-col px-4 py-8">
+    <main className="mx-auto max-w-3xl px-4 py-6">
       <InterviewPageClient accessToken={accessToken} />
     </main>
   );

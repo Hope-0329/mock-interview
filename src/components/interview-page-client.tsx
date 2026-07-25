@@ -181,7 +181,6 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
     [accessToken, scrollToBottom],
   );
 
-  // 初始化
   useEffect(() => {
     void (async () => {
       try {
@@ -204,8 +203,9 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
     return () => eventSourceRef.current?.close();
   }, [loadSnapshot, connectSse]);
 
-  async function handleSubmit() {
-    if (!answer.trim() || loading) return;
+  async function handleSubmit(override?: string) {
+    const text = (override ?? answer).trim();
+    if (!text || loading) return;
     setLoading(true);
     setError(null);
     setWaitingForAnswer(false);
@@ -213,7 +213,7 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
     const userMsg: ChatMessageDTO = {
       id: `user_${Date.now()}`,
       role: "USER",
-      content: answer.trim(),
+      content: text,
       createdAt: new Date().toISOString(),
     };
     setMessages((prev) => [...prev, userMsg]);
@@ -226,7 +226,7 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ answer: userMsg.content }),
+          body: JSON.stringify({ answer: text }),
         },
       );
       const data = await res.json();
@@ -244,7 +244,6 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
         return;
       }
 
-      // 触发下一题 SSE
       connectSse("next");
     } catch {
       setError("网络错误");
@@ -256,58 +255,79 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
   if (!snapshot && !error) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <p className="text-sm text-muted-foreground">加载面试会话…</p>
+        <p className="text-sm text-slate-500">加载面试会话…</p>
       </div>
     );
   }
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col">
-      {/* 顶栏 */}
-      <header className="flex items-center justify-between border-b border-border px-1 py-3">
-        <div>
-          <p className="text-xs text-muted-foreground">模拟面试进行中</p>
-          <h1 className="text-sm font-medium">
-            {snapshot?.companyName} · {snapshot?.jobTitle}
-          </h1>
+    <div className="flex h-[calc(100vh-3rem)] flex-col">
+      <header className="flex items-center justify-between border-b border-slate-200 px-2 py-3">
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+            <span className="text-sm font-bold">AI</span>
+          </div>
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+              模拟面试进行中
+            </p>
+            <h1 className="text-sm font-semibold text-slate-800">
+              {snapshot?.companyName} · {snapshot?.jobTitle}
+            </h1>
+          </div>
         </div>
-        <Badge variant="outline">
+        <Badge className="rounded-full border-accent-200 bg-accent-50 px-3 py-0.5 text-xs font-medium text-accent-700">
           {PHASE_LABELS[phase as keyof typeof PHASE_LABELS] ?? phase}
         </Badge>
       </header>
 
       {error && (
-        <Alert variant="destructive" className="mx-1 mt-3">
+        <Alert
+          variant="destructive"
+          className="mx-1 mt-3 border-red-200 bg-red-50 text-red-700"
+        >
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
 
-      {/* 消息区 */}
-      <div className="flex-1 overflow-y-auto px-1 py-4 space-y-4">
+      <div className="flex-1 space-y-4 overflow-y-auto px-1 py-4">
         {messages.map((msg) => (
           <div
             key={msg.id}
-            className={`flex ${msg.role === "USER" ? "justify-end" : "justify-start"}`}
+            className={`flex animate-slide-up ${msg.role === "USER" ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[85%] rounded-xl px-4 py-3 text-sm leading-relaxed ${
+              className={`max-w-[80%] px-4 py-3 text-sm leading-relaxed ${
                 msg.role === "USER"
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-card border border-border"
+                  ? "rounded-tr-sm rounded-2xl bg-brand-600 text-white"
+                  : "rounded-tl-sm rounded-2xl border border-slate-200 bg-white text-slate-700 shadow-sm"
               }`}
             >
               {msg.content}
               {isStreaming(msg) && msg.streaming && (
-                <span className="ml-1 inline-block h-4 w-1 animate-pulse bg-primary/60" />
+                <span className="typing-cursor ml-0.5" />
               )}
             </div>
           </div>
         ))}
 
         {loading && !streamingId && (
-          <div className="flex justify-start">
-            <div className="rounded-xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">
-              面试官正在输入…
+          <div className="flex animate-slide-up justify-start">
+            <div className="rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-5 py-3 shadow-sm">
+              <span className="flex gap-1">
+                <span
+                  className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"
+                  style={{ animationDelay: "0ms" }}
+                />
+                <span
+                  className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"
+                  style={{ animationDelay: "150ms" }}
+                />
+                <span
+                  className="h-1.5 w-1.5 animate-bounce rounded-full bg-slate-400"
+                  style={{ animationDelay: "300ms" }}
+                />
+              </span>
             </div>
           </div>
         )}
@@ -315,14 +335,13 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
         <div ref={bottomRef} />
       </div>
 
-      {/* 输入区 */}
       {ended ? (
-        <div className="border-t border-border p-4 space-y-3">
-          <p className="text-center text-sm text-muted-foreground">
+        <div className="space-y-3 border-t border-slate-200 p-4">
+          <p className="text-center text-sm text-slate-500">
             本次模拟面试已结束，感谢参与！
           </p>
           <Button
-            className="w-full"
+            className="h-11 w-full rounded-xl bg-accent-500 font-medium text-white hover:bg-accent-600"
             onClick={() =>
               router.push(`/session/${accessToken}/report?generate=1`)
             }
@@ -331,24 +350,22 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
           </Button>
           <Button
             variant="outline"
-            className="w-full"
+            className="w-full rounded-xl"
             onClick={() => router.push(`/session/${accessToken}/prepare`)}
           >
             返回准备页
           </Button>
         </div>
       ) : (
-        <div className="border-t border-border p-4 space-y-3">
+        <div className="space-y-3 border-t border-slate-200 p-4">
           <Textarea
             placeholder={
-              waitingForAnswer
-                ? "输入你的回答…"
-                : "等待面试官发言…"
+              waitingForAnswer ? "输入你的回答…" : "等待面试官发言…"
             }
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
             disabled={!waitingForAnswer || loading}
-            className="min-h-[100px] resize-none"
+            className="min-h-[100px] resize-none rounded-xl border-slate-300 focus:border-brand-500 focus:ring-1 focus:ring-brand-500"
             onKeyDown={(e) => {
               if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
                 void handleSubmit();
@@ -357,7 +374,7 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
           />
           <div className="flex gap-2">
             <Button
-              className="flex-1"
+              className="flex-1 rounded-xl bg-brand-600 font-medium text-white hover:bg-brand-700"
               disabled={!waitingForAnswer || loading || !answer.trim()}
               onClick={() => void handleSubmit()}
             >
@@ -365,16 +382,22 @@ export function InterviewPageClient({ accessToken }: { accessToken: string }) {
             </Button>
             <Button
               variant="outline"
+              className="rounded-xl border-slate-300 text-slate-600"
+              disabled={loading || !waitingForAnswer}
+              onClick={() => void handleSubmit("换一题")}
+            >
+              换一题
+            </Button>
+            <Button
+              variant="ghost"
+              className="rounded-xl text-slate-400 hover:text-red-500"
               disabled={loading}
-              onClick={() => {
-                setAnswer("退出");
-                void handleSubmit();
-              }}
+              onClick={() => void handleSubmit("结束")}
             >
               结束
             </Button>
           </div>
-          <p className="text-xs text-muted-foreground text-center">
+          <p className="text-center text-xs text-slate-400">
             Ctrl+Enter 发送 · 预计 {snapshot?.estimatedDurationMin ?? 35} 分钟
           </p>
         </div>
