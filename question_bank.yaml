@@ -1,0 +1,512 @@
+# 问题模板种子库 — 代码读取用
+# 源文档: question-bank.md v2.0.0
+
+meta:
+  version: "2.0.0"
+  source: question-bank.md
+  total_templates: 31
+
+follow_up_layers:
+  L1:
+    - "请具体说说你在 {experience} 中的角色和职责是什么？"
+    - "这项工作的背景和目标是什么？周期多长？"
+    - "团队/协作方有哪些？如何分工？"
+  L2:
+    - "你提到的 {result_claim} 是如何衡量或验证的？依据什么标准？"
+    - "过程中遇到的最大挑战是什么？你如何解决的？"
+    - "当时有没有其他可选方案？为什么选择了这个？"
+    - "与 {stakeholder} 有没有产生过分歧？如何处理的？"
+  L2_non_quantitative:
+    - "你如何评估这项工作是否达到预期质量或满意度？"
+    - "合规/规范方面有哪些关键控制点？"
+  L3:
+    - "现在回头看，你会做哪些不同的决策？"
+    - "这段经历的经验如何应用到 {company_name} 的 {job_title}？"
+    - "你认为这次成功或不足的关键因素是什么？"
+
+variable_rules:
+  - name: company_name
+    source: scenario_variables.company_name
+    fallback: JobInput.company_name
+  - name: job_title
+    source: scenario_variables.job_title
+    fallback: JobInput.job_title
+  - name: core_problem
+    source: JobAnalysis.job_profile.core_problem
+  - name: business_object
+    source: JD.responsibilities
+    fallback: "你负责的核心工作"
+  - name: experience
+    source: ResumeAnalysis.current_experience_id
+  - name: stakeholder
+    source: scenario_variables.stakeholders[]
+    fallback: "相关方/上级/客户/服务对象"
+
+industry_variable_map:
+  business_object:
+    护士: "病区/患者流转"
+    基金经理: "投资组合/行业研究"
+    建筑工程师: "施工标段/工序"
+    教师: "班级/课程"
+  core_metric:
+    护士: "护理质量指标"
+    基金经理: "回撤/收益/风险指标"
+    建筑工程师: "进度/质量/安全指标"
+    教师: "学业/参与率指标"
+
+candidate_question_hints:
+  - "团队/科室的人员结构和工作方式"
+  - "这个岗位的考核标准或关键产出"
+  - "组织对该业务/职能方向的近期重点"
+  - "新人入职后的培养与带教机制"
+  - "您认为在这个岗位上做到出色，最关键的能力是什么？"
+
+templates:
+  - template_id: open_001
+    question_type: open
+    competency_ids: [comm_structured_expression]
+    template_text: "你提到你最自豪的是 {highlight_item}，能展开说说你在其中的核心贡献吗？"
+    variables:
+      - name: highlight_item
+        source: self_intro.text
+        description: 用户自我介绍中提到的项目/经历/成就
+    follow_up_hints:
+      L1: "角色与职责"
+      L2: "具体做法与结果"
+      L3: "经验对 {job_title} 的关联"
+    estimated_answer_min: 2
+    industry_examples:
+      - { industry: 医疗, highlight_item: "降低科室不良事件的那项改进" }
+      - { industry: 金融, highlight_item: "独立完成的那次行业深度研究" }
+
+  - template_id: open_002
+    question_type: open
+    competency_ids: [comm_structured_expression]
+    template_text: "你说自己的优势是 {self_claimed_strength}，能不能给一个具体的例子？"
+    variables:
+      - name: self_claimed_strength
+        source: self_intro.text
+    estimated_answer_min: 2
+    industry_examples:
+      - { industry: 教育, self_claimed_strength: "擅长因材施教" }
+      - { industry: 制造, self_claimed_strength: "善于现场协调与问题排查" }
+
+  - template_id: open_003
+    question_type: open
+    competency_ids: [exec_adaptability_resilience]
+    template_text: "你提到了 {past_experience}，它和现在的 {job_title} 有什么关联？"
+    variables:
+      - name: past_experience
+        source: self_intro.text
+      - name: job_title
+        source: scenario_variables.job_title
+    estimated_answer_min: 2
+    industry_examples:
+      - { industry: 零售, past_experience: "连锁门店督导经历" }
+      - { industry: 公务, past_experience: "基层调研项目经历" }
+
+  - template_id: beh_001
+    question_type: behavioral
+    competency_ids: [mgmt_team_leadership]
+    template_text: "请描述一次你带领 {team_context} 完成 {challenging_goal} 的经历，你具体做了什么？"
+    variables:
+      - name: team_context
+        source: scenario_variables.stakeholders
+      - name: challenging_goal
+        source: JobAnalysis.job_profile.core_problem
+    follow_up_hints:
+      L1: "团队规模与分工"
+      L2: "最大困难与应对"
+      L3: "若重来会改变什么决策"
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 医疗, team_context: "护理小组", challenging_goal: "高峰期保障患者安全与流转效率" }
+      - { industry: 建筑, team_context: "施工班组", challenging_goal: "在工期压力下完成主体封顶" }
+
+  - template_id: beh_002
+    question_type: behavioral
+    competency_ids: [comm_cross_functional]
+    template_text: "请描述一次最复杂的跨{org_unit}协作，涉及哪些方？你如何推动事项落地？"
+    variables:
+      - name: org_unit
+        source: static
+        description: 部门/科室/工种/外部单位
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 医院, org_unit: "科室" }
+      - { industry: 供应链, org_unit: "部门" }
+
+  - template_id: beh_003
+    question_type: behavioral
+    competency_ids: [exec_time_pressure]
+    template_text: "描述一次你在 {pressure_context} 下同时处理多项紧急任务的经历，你如何排序和推进？"
+    variables:
+      - name: pressure_context
+        source: JD.context
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 急诊医疗, pressure_context: "高峰时段" }
+      - { industry: 月末财务, pressure_context: "结账期" }
+
+  - template_id: beh_004
+    question_type: behavioral
+    competency_ids: [prof_continuous_learning]
+    template_text: "最近一年你自学或进修的 {skill_or_knowledge} 是什么？怎么学的？用在哪里了？"
+    variables:
+      - name: skill_or_knowledge
+        source: JD.requirements
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 护士, skill_or_knowledge: "新护理指南或新设备操作" }
+      - { industry: 工程师, skill_or_knowledge: "新规范或新材料标准" }
+
+  - template_id: beh_005
+    question_type: behavioral
+    competency_ids: [exec_adaptability_resilience]
+    template_text: "描述一次你面临 {change_type} 并成功适应的经历，最难的是什么？"
+    variables:
+      - name: change_type
+        source: static
+        description: 组织调整/职责变化/业务转型
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 并购整合, change_type: "组织架构合并" }
+      - { industry: 学校, change_type: "新课标推行" }
+
+  - template_id: beh_006
+    question_type: behavioral
+    competency_ids: [mgmt_coaching_knowledge]
+    template_text: "请举例说明你如何辅导 {trainee_role} 或沉淀 {knowledge_asset}，效果如何？"
+    variables:
+      - name: trainee_role
+        source: JD
+      - name: knowledge_asset
+        source: JD
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 制造, trainee_role: "新入职技工", knowledge_asset: "作业指导书" }
+      - { industry: 律所, trainee_role: "实习同事", knowledge_asset: "案件复盘模板" }
+
+  - template_id: beh_007
+    question_type: behavioral
+    competency_ids: [mgmt_conflict_resolution]
+    template_text: "请描述一次你处理 {conflict_parties} 之间分歧的经历，结果如何？"
+    variables:
+      - name: conflict_parties
+        source: static
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 物业, conflict_parties: "业主与施工方" }
+      - { industry: 采购, conflict_parties: "生产部门与供应商" }
+
+  - template_id: beh_008
+    question_type: behavioral
+    competency_ids: [exec_adaptability_resilience, prof_ethics_integrity]
+    template_text: "讲讲你经历过的一次 {setback_type}，当时怎么想的？后来怎么走出来的？"
+    variables:
+      - name: setback_type
+        source: static
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 销售, setback_type: "重要项目未中标" }
+      - { industry: 科研, setback_type: "实验方案失败" }
+
+  - template_id: beh_009
+    question_type: behavioral
+    competency_ids: [mgmt_goal_performance]
+    template_text: "请举例说明你如何将 {overall_goal} 分解到 {execution_unit}，并跟踪达成情况？未达目标时你怎么处理？"
+    variables:
+      - name: overall_goal
+        source: scenario_variables
+      - name: execution_unit
+        source: resume/JD
+    follow_up_hints:
+      L1: "分解方法与指标"
+      L2: "跟踪节奏与数据依据"
+      L3: "未达标时的调整动作"
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 零售, overall_goal: "季度区域营业额提升 15%", execution_unit: "各门店及店员" }
+      - { industry: 事业单位, overall_goal: "年度公共服务满意度达标", execution_unit: "本科室成员" }
+
+  - template_id: beh_010
+    question_type: behavioral
+    competency_ids: [comm_written_documentation]
+    template_text: "请介绍你写过最重要的一份 {document_type}，你如何组织内容、确保准确，读者是谁？"
+    variables:
+      - name: document_type
+        source: JD
+        description: 报告/记录/方案/公文/SOP
+    follow_up_hints:
+      L1: "文档结构与目的"
+      L2: "如何保证信息准确"
+      L3: "读者反馈与修订过程"
+    estimated_answer_min: 2
+    industry_examples:
+      - { industry: 医疗, document_type: "护理交接记录或质控报告" }
+      - { industry: 工程咨询, document_type: "可行性分析报告" }
+
+  - template_id: beh_011
+    question_type: behavioral
+    competency_ids: [comm_negotiation_influence]
+    template_text: "描述一次你需要说服 {counterparty} 接受 {proposal} 的经历，对方的顾虑是什么？你如何回应？"
+    variables:
+      - name: counterparty
+        source: static
+      - name: proposal
+        source: static
+    follow_up_hints:
+      L1: "对方核心诉求"
+      L2: "论据与让步空间"
+      L3: "最终结果与复盘"
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 采购, counterparty: "供应商", proposal: "降价 5% 且保持交付质量" }
+      - { industry: 社区工作, counterparty: "居民代表", proposal: "调整公共空间使用方案" }
+
+  - template_id: beh_012
+    question_type: behavioral
+    competency_ids: [exec_compliance_standard]
+    template_text: "描述一次你在 {compliance_context} 下严格执行 {standard_or_procedure} 的经历，有没有面临赶进度或变通的压力？"
+    variables:
+      - name: compliance_context
+        source: static
+      - name: standard_or_procedure
+        source: JD
+    follow_up_hints:
+      L1: "规范内容与重要性"
+      L2: "压力来源与应对"
+      L3: "若变通会带来什么后果"
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 护士, standard_or_procedure: "无菌操作与感染控制流程" }
+      - { industry: 银行柜员, standard_or_procedure: "现金业务双人复核制度" }
+
+  - template_id: beh_013
+    question_type: behavioral
+    competency_ids: [exec_quality_control]
+    template_text: "请描述一次你发现 {quality_issue} 并推动改进的经历，你用什么标准判断质量？效果如何？"
+    variables:
+      - name: quality_issue
+        source: static
+    follow_up_hints:
+      L1: "发现方式与标准"
+      L2: "纠正与跟进闭环"
+      L3: "预防再发的机制"
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 药品生产, quality_issue: "批次检验数据异常" }
+      - { industry: 编辑出版, quality_issue: "稿件事实性错误" }
+
+  - template_id: sit_001
+    question_type: situational
+    competency_ids: [anal_problem_diagnosis]
+    template_text: "假设你负责的 {business_object} 出现 {anomaly}，你的排查思路是什么？"
+    variables:
+      - name: business_object
+        source: JD
+      - name: anomaly
+        source: JD/scenario
+    follow_up_hints:
+      L1: "先确认指标定义"
+      L2: "排除假设的顺序"
+      L3: "根因确认与改进动作"
+    estimated_answer_min: 4
+    industry_examples:
+      - { industry: 生产, business_object: "3 号产线", anomaly: "良率连续三天下降" }
+      - { industry: 基金, business_object: "某行业组合", anomaly: "回撤超出预警线" }
+
+  - template_id: sit_002
+    question_type: situational
+    competency_ids: [mgmt_resource_priority]
+    template_text: "目前有 {task_count} 项任务同时推进，资源只够完成 {resource_limit} 项，你如何决策？请说明标准。"
+    variables:
+      - name: task_count
+        source: static
+      - name: resource_limit
+        source: static
+    estimated_answer_min: 4
+    industry_examples:
+      - { industry: 医院, task_count: "5 项护理质量改进倡议", resource_limit: "2" }
+      - { industry: 政务, task_count: "5 个并行民生项目", resource_limit: "2" }
+
+  - template_id: sit_003
+    question_type: situational
+    competency_ids: [mgmt_change_driving, exec_project_delivery]
+    template_text: "{authority_role} 要求 {deadline_short} 内完成 {task}，执行方评估需要 {deadline_long}，你怎么处理？"
+    variables:
+      - name: authority_role
+        source: scenario_variables.stakeholders
+      - name: deadline_short
+        source: static
+      - name: deadline_long
+        source: static
+      - name: task
+        source: JD
+    estimated_answer_min: 4
+    industry_examples:
+      - { industry: 建筑, deadline_short: "2 周", deadline_long: "4 周", task: "分部验收" }
+      - { industry: 活动执行, deadline_short: "1 周", deadline_long: "2 周", task: "场地布置" }
+
+  - template_id: sit_004
+    question_type: situational
+    competency_ids: [anal_risk_decision, prof_regulation_compliance]
+    template_text: "如果推进 {initiative} 可能存在 {risk_type}，你会如何识别风险并控制损失？"
+    variables:
+      - name: initiative
+        source: JD
+      - name: risk_type
+        source: JD
+    estimated_answer_min: 4
+    industry_examples:
+      - { industry: 金融, initiative: "新产品上线", risk_type: "合规与声誉风险" }
+      - { industry: 化工, initiative: "工艺变更", risk_type: "安全与环保风险" }
+
+  - template_id: sit_005
+    question_type: situational
+    competency_ids: [prof_judgment_decision]
+    template_text: "在 {professional_context} 中，有 {option_count} 种可行方案，你会如何比较并选出较优解？"
+    variables:
+      - name: professional_context
+        source: JD
+      - name: option_count
+        source: static
+    estimated_answer_min: 4
+    industry_examples:
+      - { industry: 临床, professional_context: "多种治疗方案选择", option_count: "2-3" }
+      - { industry: 结构设计, professional_context: "两种结构方案比选", option_count: "2" }
+
+  - template_id: sit_006
+    question_type: situational
+    competency_ids: [comm_customer_service]
+    template_text: "如果 {stakeholder} 对 {service_outcome} 非常不满且情绪激烈，你会怎么应对？"
+    variables:
+      - name: stakeholder
+        source: scenario_variables
+      - name: service_outcome
+        source: static
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 医疗, stakeholder: "患者家属", service_outcome: "等候时间过长" }
+      - { industry: 银行, stakeholder: "客户", service_outcome: "理财产品亏损" }
+
+  - template_id: sit_007
+    question_type: situational
+    competency_ids: [anal_creative_thinking]
+    template_text: "如果需要在 {constraint} 下为 {target_audience} 提出一个新颖的 {deliverable} 方案，你会如何思考？"
+    variables:
+      - name: constraint
+        source: static
+      - name: target_audience
+        source: JD
+      - name: deliverable
+        source: JD
+    estimated_answer_min: 4
+    industry_examples:
+      - { industry: 营销, deliverable: "传播活动方案" }
+      - { industry: 研发, deliverable: "技术改进方案" }
+
+  - template_id: sit_008
+    question_type: situational
+    competency_ids: [anal_process_optimization]
+    template_text: "如果发现 {process_name} 效率低下，你会从哪入手分析？如何验证改进有效？"
+    variables:
+      - name: process_name
+        source: JD
+    estimated_answer_min: 4
+    industry_examples:
+      - { industry: 医院, process_name: "患者入院流程" }
+      - { industry: 仓储, process_name: "出入库流程" }
+
+  - template_id: sit_009
+    question_type: situational
+    competency_ids: [exec_emergency_response]
+    template_text: "如果工作中突然发生 {emergency_event}，你的第一步是什么？为什么？"
+    variables:
+      - name: emergency_event
+        source: JD/scenario
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 工厂, emergency_event: "设备异常停机" }
+      - { industry: 门店, emergency_event: "大规模客户投诉" }
+
+  - template_id: sit_010
+    question_type: situational
+    competency_ids: [mgmt_strategic_planning]
+    template_text: "如果让你为 {planning_scope} 制定未来 {planning_horizon} 的工作重点，你会如何分析现状、设定目标并拆解路径？"
+    variables:
+      - name: planning_scope
+        source: scenario_variables
+      - name: planning_horizon
+        source: static
+    follow_up_hints:
+      L1: "环境分析与约束"
+      L2: "目标与里程碑"
+      L3: "关键风险与资源假设"
+    estimated_answer_min: 4
+    industry_examples:
+      - { industry: 医院科室, planning_scope: "某临床科室", planning_horizon: "一年" }
+      - { industry: 制造工厂, planning_scope: "单条产线", planning_horizon: "一个生产年度" }
+      - { industry: 学校, planning_scope: "年级组教学管理", planning_horizon: "一个学年" }
+
+  - template_id: know_001
+    question_type: knowledge
+    competency_ids: [prof_domain_knowledge]
+    template_text: "请谈谈你对 {core_concept} 的理解，能结合你的实践举例吗？"
+    variables:
+      - name: core_concept
+        source: JD.must_competency
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 护士, core_concept: "标准预防与感染控制" }
+      - { industry: 教师, core_concept: "以学生为中心的教学设计" }
+
+  - template_id: know_002
+    question_type: knowledge
+    competency_ids: [prof_regulation_compliance]
+    template_text: "你认为 {job_title} 需要重点关注哪些 {regulation_type}？违反会带来什么后果？"
+    variables:
+      - name: job_title
+        source: scenario_variables
+      - name: regulation_type
+        source: JD
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 建筑, regulation_type: "施工安全规范" }
+      - { industry: 公务, regulation_type: "行政审批程序" }
+
+  - template_id: know_003
+    question_type: knowledge
+    competency_ids: [anal_data_metrics]
+    template_text: "面对 {data_context}，你会优先关注哪些指标？为什么？"
+    variables:
+      - name: data_context
+        source: JD
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 零售, data_context: "门店经营数据" }
+      - { industry: 基金, data_context: "组合业绩与风险数据" }
+
+  - template_id: know_004
+    question_type: knowledge
+    competency_ids: [anal_business_insight]
+    template_text: "你如何看待 {industry_or_field} 未来 1-2 年的主要变化？对你的工作意味着什么？"
+    variables:
+      - name: industry_or_field
+        source: companyProfile.industry
+    estimated_answer_min: 3
+    industry_examples:
+      - { industry: 新能源, industry_or_field: "本地光伏产业" }
+      - { industry: 养老, industry_or_field: "社区居家养老服务" }
+
+  - template_id: know_005
+    question_type: knowledge
+    competency_ids: [prof_technical_operation]
+    template_text: "你常用的 {tool_or_method} 有哪些？在什么场景下使用？"
+    variables:
+      - name: tool_or_method
+        source: JD
+    estimated_answer_min: 2
+    industry_examples:
+      - { industry: 财务, tool_or_method: "报表编制工具" }
+      - { industry: 设计, tool_or_method: "设计协作与交付工具" }

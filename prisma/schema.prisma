@@ -1,0 +1,216 @@
+// Prisma Schema — AI 模拟面试 MVP
+// 对齐 ai-pipeline.md Step 0-7b 数据结构
+// 分析阶段：AnalysisTask 队列串行执行，避免并行 LLM 占满 2G 内存
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── 枚举 ───────────────────────────────────────────────
+
+enum SessionStatus {
+  INPUT_PENDING
+  INPUT_INVALID
+  ANALYZING
+  READY
+  IN_PROGRESS
+  PAUSED
+  COMPLETED
+  ABANDONED
+}
+
+enum OrgType {
+  ENTERPRISE
+  INSTITUTION
+  GOVERNMENT
+  UNKNOWN
+}
+
+enum InterviewerStyle {
+  COACH
+  FORMAL
+  STRESS
+  STRUCTURED
+}
+
+enum InterviewPhase {
+  SELF_INTRO
+  RESUME_DEEP_DIVE
+  COMPETENCY_ASSESSMENT
+  CANDIDATE_QUESTIONS
+}
+
+enum MessageRole {
+  INTERVIEWER
+  USER
+  SYSTEM
+}
+
+enum AnalysisTaskStep {
+  STEP_0_VALIDATE
+  STEP_1_RESUME
+  STEP_2_JD
+  STEP_4_COMPANY
+  STEP_3_MATCH
+  STEP_5_STRATEGY
+}
+
+enum AnalysisTaskStatus {
+  PENDING
+  RUNNING
+  COMPLETED
+  FAILED
+  SKIPPED
+}
+
+enum MatchLevel {
+  HIGH
+  MEDIUM
+  LOW
+  MISMATCHED
+}
+
+// ─── 核心：面试会话 ─────────────────────────────────────
+
+model Session {
+  id          String        @id @default(cuid())
+  accessToken String        @unique @default(cuid()) // 无登录访问会话
+  shareToken  String        @unique @default(cuid()) // 报告分享（脱敏）
+
+  status SessionStatus @default(INPUT_PENDING)
+
+  // ── 岗位 / JD（Step 0 标准化后）──
+  companyName      String
+  department       String?
+  jobTitle         String
+  responsibilities Json    // string[]
+  requirements     Json    // string[]
+  jdRawText        String? @db.Text
+  orgType          OrgType @default(UNKNOWN)
+
+  // ── 简历 ──
+  resumeFileName String?
+  resumeFileType String? // pdf | docx
+  resumeText     String? @db.Text
+
+  // ── 偏好 ──
+  interviewerStyle     InterviewerStyle @default(COACH)
+  estimatedDurationMin Int              @default(35)
+  language             String           @default("zh")
+
+  // ── 分析产物（JSON，对应 Pipeline 输出）──
+  resumeAnalysis    Json? // ResumeAnalysis
+  jobAnalysis       Json? // JobAnalysis
+  companyProfile    Json? // CompanyProfile
+  matchAnalysis     Json? // MatchAnalysis
+  interviewStrategy Json? // InterviewStrategy
+
+  matchLevelPreview MatchLevel? // prepare 页一句话预览
+
+  // ── 面试进行中状态 ──
+  currentPhase           InterviewPhase?
+  interviewState         Json? // InterviewState
+  consecutiveInsufficient Int @default(0)
+  emotionalSupportMode   Boolean @default(false)
+
+  // ── 报告（7a 内部 + 7b 用户可见分离）──
+  reportDraft    Json? // EvaluationReportDraft（含 band，不对用户展示）
+  report         Json? // EvaluationReport（7b 润色后）
+  reportInternal Json? // _internal scores，API 默认不返回
+
+  isPartialReport Boolean @default(false) // 中途退出阶段性简报
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  analysisTasks AnalysisTask[]
+  messages      Message[]
+  answerRecords AnswerRecord[]
+
+  @@index([status])
+  @@index([accessToken])
+  @@index([shareToken])
+  @@index([createdAt])
+}
+
+// ─── 分析队列：串行执行 Step 1→2→4→3→5 ─────────────────
+
+model AnalysisTask {
+  id        String             @id @default(cuid())
+  sessionId String
+  session   Session            @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  step      AnalysisTaskStep
+  sortOrder Int // 0=step0 已在 API 完成；1-5 队列顺序
+  status    AnalysisTaskStatus @default(PENDING)
+
+  result Json?
+  error  String? @db.Text
+
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([sessionId, step])
+  @@index([sessionId, sortOrder])
+  @@index([status])
+}
+
+// ─── 面试消息（聊天气泡）─────────────────────────────────
+
+model Message {
+  id        String      @id @default(cuid())
+  sessionId String
+  session   Session     @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  role    MessageRole
+  content String      @db.Text
+
+  // GeneratedQuestion / FollowUpDecision 元数据
+  questionId   String?
+  templateId   String?
+  phase        InterviewPhase?
+  depthLayer   String? // L0-L3
+  competencyIds Json?  // string[]
+
+  createdAt DateTime @default(now())
+
+  @@index([sessionId, createdAt])
+}
+
+// ─── 回答记录（Step 6b → Step 7 evidence）────────────────
+
+model AnswerRecord {
+  id        String  @id @default(cuid())
+  sessionId String
+  session   Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  questionId   String
+  questionText String   @db.Text
+  userAnswerRaw String  @db.Text
+  answerSummary String? @db.Text
+
+  phase              InterviewPhase?
+  depthReached       String?
+  experienceId       String?
+  templateId         String?
+  competencyIds      Json? // string[]
+
+  demonstratedCompetencies Json?
+  gaps                     Json?
+  qualitySignals           Json?
+  contradictions           Json?
+
+  answerDurationSec Int?
+  createdAt         DateTime @default(now())
+
+  @@index([sessionId, createdAt])
+  @@index([questionId])
+}

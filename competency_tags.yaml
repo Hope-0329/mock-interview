@@ -1,0 +1,1156 @@
+# 全行业通用能力标签体系
+# 版本: 1.0.0
+# 用途: JD 解析 → 能力匹配 → 面试出题 → 评估报告 的核心词汇表
+# 设计原则: 第一层按职能维度划分，不预设任何行业；行业差异通过「适用行业示例」体现
+
+meta:
+  version: "1.0.1"
+  updated_at: "2026-07-24"
+  total_dimensions: 5
+  total_tags: 30
+
+# ═══════════════════════════════════════════════════════════
+# 第一层：职能维度（5 个，行业中立）
+# ═══════════════════════════════════════════════════════════
+dimensions:
+  - id: management
+    name: 管理
+    description: 组织、协调、决策、带领他人达成目标的能力
+  - id: communication
+    name: 沟通
+    description: 信息传递、关系建立、影响他人的能力
+  - id: analysis
+    name: 分析
+    description: 发现问题、解读信息、形成判断的能力
+  - id: execution
+    name: 执行
+    description: 落实任务、保障质量、应对变化的能力
+  - id: professional
+    name: 专业
+    description: 岗位所需的领域知识、技能与职业规范
+
+# ═══════════════════════════════════════════════════════════
+# 第二层 + 第三层：具体能力标签
+# 每个标签包含: 描述、适用行业示例、问题类型、评估要点
+# ═══════════════════════════════════════════════════════════
+competencies:
+
+  # ─── 管理维度 ───────────────────────────────────────────
+
+  - id: mgmt_team_leadership
+    dimension: management
+    name: 团队领导与人员发展
+    description: 带领团队达成目标，识别成员优势，辅导成长，营造协作氛围
+    industry_examples:
+      - role: 护士长
+        scenario: 协调排班、指导新护士、处理科室内部协作
+      - role: 基金经理
+        scenario: 带领研究员团队、分配研究任务、培养分析师
+      - role: 建筑项目经理
+        scenario: 管理施工班组、协调各工种、保障现场安全与进度
+      - role: 学校年级主任
+        scenario: 带领班主任团队、推动教学改进、关注教师成长
+    question_types:
+      - type: behavioral
+        purpose: 验证真实的团队管理经验
+        template_hint: "请描述一次你带领团队完成挑战性任务的经历，你具体做了什么？"
+      - type: situational
+        purpose: 考察领导风格与人员处理方式
+        template_hint: "如果你的核心成员状态下滑、影响团队产出，你会怎么处理？"
+    evaluation_points:
+      positive_signals:
+        - 能具体描述如何识别成员特点并因材施教
+        - 有明确的团队目标设定与跟进机制
+        - 提及团队氛围建设或冲突预防/化解
+      negative_signals:
+        - 仅描述"安排任务"，无辅导或激励细节
+        - 将团队成果完全归功于个人
+        - 对人员问题回避或推给上级
+      key_questions_for_interviewer:
+        - 你在其中的角色是决策者还是参与者？
+        - 团队规模多大？你如何分工？
+        - 遇到成员不配合时你怎么处理？
+
+  - id: mgmt_goal_performance
+    dimension: management
+    name: 目标分解与绩效管理
+    description: 将上级或组织目标拆解为可执行计划，设定衡量标准，跟踪复盘
+    industry_examples:
+      - role: 销售主管
+        scenario: 分解区域销售指标到个人，月度复盘达成率
+      - role: 生产主管
+        scenario: 将产量/良率目标分解到产线，日清日结
+      - role: 事业单位科长
+        scenario: 落实年度考核指标，组织科室绩效评估
+      - role: 门店店长
+        scenario: 拆解营业额、客单价、人效等指标到店员
+    question_types:
+      - type: behavioral
+        purpose: 验证目标管理实战经验
+        template_hint: "请举例说明你如何将一个较大的目标分解并推动落地"
+      - type: situational
+        purpose: 考察绩效异常时的处理方式
+        template_hint: "如果团队连续两个周期未达目标，你会怎么做？"
+    evaluation_points:
+      positive_signals:
+        - 目标分解逻辑清晰（SMART 或等价框架）
+        - 有过程跟踪与阶段性复盘机制
+        - 能区分结果不佳的原因（能力/资源/目标合理性）
+      negative_signals:
+        - 只有目标数字，无分解过程
+        - 绩效差时仅归因于外部或下属
+        - 缺少衡量标准或复盘习惯
+      key_questions_for_interviewer:
+        - 你用什么指标衡量进展？
+        - 目标未达成时你做了什么调整？
+
+  - id: mgmt_resource_priority
+    dimension: management
+    name: 资源分配与优先级决策
+    description: 在有限人力、时间、预算下，判断轻重缓急，做出取舍
+    industry_examples:
+      - role: 产品经理
+        scenario: 多个需求并行，资源只够做两个，如何排序
+      - role: 急诊科主任
+        scenario: 高峰期医疗资源有限，分诊优先级判断
+      - role: 工厂计划员
+        scenario: 产能冲突时排产决策
+      - role: 政府项目负责人
+        scenario: 预算有限下多子项目优先级安排
+    question_types:
+      - type: situational
+        purpose: 核心考察场景，验证决策框架
+        template_hint: "目前有 {N} 项任务同时推进，资源只够完成 {M} 项，你如何决策？"
+      - type: behavioral
+        purpose: 验证真实取舍经验
+        template_hint: "描述一次你不得不在多个重要事项中做取舍的经历"
+    evaluation_points:
+      positive_signals:
+        - 有明确的优先级判断标准（影响/紧急/成本/风险）
+        - 能说明与相关方的沟通和对齐过程
+        - 对未选项有后续安排或风险预案
+      negative_signals:
+        - 试图"全做"而无资源规划
+        - 决策依据模糊（"领导说的""感觉紧急"）
+        - 忽略利益相关方沟通
+      key_questions_for_interviewer:
+        - 你的判断标准是什么？
+        - 被拒绝的事项你怎么向相关方解释？
+
+  - id: mgmt_change_driving
+    dimension: management
+    name: 变革推动与组织适应
+    description: 推动流程、制度或工作方式改变，克服阻力，确保落地
+    industry_examples:
+      - role: 银行网点负责人
+        scenario: 推动数字化转型，改变柜员工作习惯
+      - role: 制造业精益专员
+        scenario: 导入新生产流程，克服一线抵触
+      - role: 学校教务主任
+        scenario: 推行新的教学评价制度
+      - role: 企业 HR
+        scenario: 推动绩效制度改革
+    question_types:
+      - type: behavioral
+        purpose: 验证变革项目真实经历
+        template_hint: "描述一次你推动重要变革的经历，遇到了什么阻力？"
+      - type: situational
+        purpose: 考察变革策略思维
+        template_hint: "如果团队对新制度强烈抵触，你会怎么推进？"
+    evaluation_points:
+      positive_signals:
+        - 能识别阻力来源（利益/习惯/认知/能力）
+        - 有分阶段推进、试点、沟通策略
+        - 关注变革后的效果验证与固化
+      negative_signals:
+        - 仅强调"强制执行"
+        - 未考虑受影响者的诉求
+        - 变革结果无量化或定性验证
+      key_questions_for_interviewer:
+        - 阻力来自谁？你怎么应对？
+        - 变革最终效果如何衡量？
+
+  - id: mgmt_conflict_resolution
+    dimension: management
+    name: 冲突协调与利益平衡
+    description: 处理人与人、部门与部门、需求与需求之间的矛盾
+    industry_examples:
+      - role: 采购经理
+        scenario: 生产部门与供应商质量争议协调
+      - role: 社区工作者
+        scenario: 调解居民与物业的矛盾
+      - role: 法务专员
+        scenario: 业务需求与合规要求的平衡
+      - role: 酒店前厅经理
+        scenario: 客户投诉与后台服务的协调
+    question_types:
+      - type: behavioral
+        purpose: 验证真实冲突处理案例
+        template_hint: "请描述一次你处理复杂冲突或分歧的经历"
+      - type: situational
+        purpose: 考察冲突处理策略
+        template_hint: "两个部门对同一资源各执一词，都找你来协调，你怎么处理？"
+    evaluation_points:
+      positive_signals:
+        - 先倾听各方诉求，再寻找共同利益点
+        - 有具体的协调步骤和结果
+        - 能反思冲突根因，而非仅"和稀泥"
+      negative_signals:
+        - 回避冲突或简单上报
+        - 明显偏袒一方
+        - 无后续跟进机制
+      key_questions_for_interviewer:
+        - 各方核心诉求分别是什么？
+        - 最终方案如何达成？各方是否接受？
+
+  - id: mgmt_strategic_planning
+    dimension: management
+    name: 战略思维与规划
+    description: 从全局和长期视角思考方向，制定阶段性规划
+    industry_examples:
+      - role: 投资总监
+        scenario: 制定资产配置策略与行业布局
+      - role: 医院副院长
+        scenario: 制定科室三年发展规划
+      - role: 城市规划师
+        scenario: 区域发展中长期规划
+      - role: 企业事业部负责人
+        scenario: 业务线年度战略与关键举措
+    question_types:
+      - type: situational
+        purpose: 考察规划框架思维
+        template_hint: "如果让你为 {业务单元} 制定未来一年的工作重点，你会怎么思考？"
+      - type: behavioral
+        purpose: 验证真实规划经验
+        template_hint: "描述一次你参与或主导重要规划的经历"
+    evaluation_points:
+      positive_signals:
+        - 从环境分析（现状/趋势/约束）出发
+        - 有明确的目标、路径和里程碑
+        - 能识别关键假设与风险
+      negative_signals:
+        - 只有愿望清单，无逻辑推导
+        - 忽略资源约束或执行可行性
+        - 缺少对外部环境的分析
+      key_questions_for_interviewer:
+        - 你的规划依据是什么？
+        - 最大的风险是什么？如何应对？
+
+  - id: mgmt_coaching_knowledge
+    dimension: management
+    name: 辅导与知识传承
+    description: 培养新人、传递经验、沉淀可复用的方法论与知识资产；高级 IC 亦需具备
+    industry_examples:
+      - role: 资深护士
+        scenario: 带教新护士、编写护理操作指引
+      - role: 高级工程师
+        scenario: onboarding 新人、组织技术分享、维护团队 wiki
+      - role: 销售总监
+        scenario: 萃取 Top Sales 经验，编写销售 playbook
+      - role: 老教师
+        scenario: 师带徒、整理教学案例库
+    question_types:
+      - type: behavioral
+        purpose: 验证辅导与传承的真实经历
+        template_hint: "请描述一次你辅导新人或沉淀团队经验的做法，效果如何？"
+      - type: situational
+        purpose: 考察辅导方法论
+        template_hint: "如果新人反复犯同类错误，你会如何调整辅导方式？"
+    evaluation_points:
+      positive_signals:
+        - 有系统的辅导步骤（目标设定→示范→反馈→复盘）
+        - 能将隐性经验转化为可复用的文档/流程
+        - 关注被辅导者的成长，而非仅交付结果
+      negative_signals:
+        - 仅描述"带过新人"，无具体方法
+        - 知识传承依赖口头，无可沉淀资产
+        - 对辅导效果无跟进或评估
+      key_questions_for_interviewer:
+        - 你如何评估辅导是否有效？
+        - 沉淀的知识后来有没有被复用？
+
+  # ─── 沟通维度 ───────────────────────────────────────────
+
+  - id: comm_structured_expression
+    dimension: communication
+    name: 结构化表达与汇报
+    description: 清晰、有逻辑地传递信息，适应不同听众和场合
+    industry_examples:
+      - role: 公务员
+        scenario: 向上级汇报调研成果
+      - role: 咨询顾问
+        scenario: 向客户呈现分析报告
+      - role: 护士
+        scenario: 交接班时准确传递患者信息
+      - role: 工程师
+        scenario: 向非技术管理层解释技术方案
+    question_types:
+      - type: behavioral
+        purpose: 验证汇报/表达的实际表现
+        template_hint: "请描述一次你需要向 {上级/客户/非专业人士} 解释复杂问题的经历"
+      - type: open
+        purpose: 现场考察表达结构（贯穿全程）
+        template_hint: 观察自我介绍及所有回答的结构化程度
+    evaluation_points:
+      positive_signals:
+        - 使用清晰的结构（总-分-总、时间线、问题-方案）
+        - 语言简练，重点突出
+        - 能根据听众调整表达方式
+      negative_signals:
+        - 跳跃式表达，逻辑链断裂
+        - 冗长绕圈，核心观点滞后
+        - 过多口头禅或填充词
+      key_questions_for_interviewer:
+        - 如果只有 1 分钟，你会怎么说？
+        - 听众最关心的问题是什么？
+
+  - id: comm_cross_functional
+    dimension: communication
+    name: 跨部门/跨层级协作沟通
+    description: 与不同部门、层级的人有效协作，推动信息流通和任务协同
+    industry_examples:
+      - role: 临床协调员
+        scenario: 协调医生、护士、检验科完成患者流程
+      - role: 供应链专员
+        scenario: 协调采购、生产、仓储的物料衔接
+      - role: 政务大厅工作人员
+        scenario: 跨科室流转审批事项
+      - role: 广告客户经理
+        scenario: 协调创意、媒介、客户三方
+    question_types:
+      - type: behavioral
+        purpose: 验证跨团队协作真实案例
+        template_hint: "请描述一次最复杂的跨部门协作经历"
+      - type: situational
+        purpose: 考察协作受阻时的处理
+        template_hint: "如果协作方迟迟不响应，影响你的进度，你会怎么做？"
+    evaluation_points:
+      positive_signals:
+        - 明确各方角色与诉求
+        - 有主动对齐、同步机制
+        - 遇到阻碍时有升级或替代方案
+      negative_signals:
+        - 协作失败仅归咎他人
+        - 缺少主动沟通意识
+        - 对协作方诉求不理解或不关心
+      key_questions_for_interviewer:
+        - 协作中最难协调的是什么？
+        - 你如何确保信息同步？
+
+  - id: comm_customer_service
+    dimension: communication
+    name: 客户/服务对象沟通
+    description: 理解并回应外部或内部服务对象的需求，处理期望与投诉
+    industry_examples:
+      - role: 理财经理
+        scenario: 向客户解释产品风险与收益
+      - role: 护士
+        scenario: 向患者及家属解释护理方案，缓解焦虑
+      - role: 教师
+        scenario: 与家长沟通学生表现与改进建议
+      - role: 客服专员
+        scenario: 处理客户投诉并达成满意解决方案
+    question_types:
+      - type: behavioral
+        purpose: 验证服务沟通真实案例
+        template_hint: "描述一次你处理困难客户/服务对象的经历"
+      - type: situational
+        purpose: 考察服务理念与技巧
+        template_hint: "如果客户/患者对结果非常不满，情绪激动，你会怎么应对？"
+    evaluation_points:
+      positive_signals:
+        - 先倾听、共情，再解决问题
+        - 能管理期望，给出 realistic 方案
+        - 关注长期关系而非一次性应付
+      negative_signals:
+        - 与客户/服务对象对抗或回避
+        - 过度承诺无法兑现
+        - 缺少换位思考
+      key_questions_for_interviewer:
+        - 对方的核心诉求是什么？
+        - 你如何平衡对方期望与实际能力？
+
+  - id: comm_negotiation_influence
+    dimension: communication
+    name: 谈判说服与影响他人
+    description: 在没有直接授权的情况下，通过沟通和论证推动他人接受方案
+    industry_examples:
+      - role: 商务经理
+        scenario: 与客户谈判合同条款
+      - role: 采购专员
+        scenario: 与供应商议价
+      - role: 内部培训师
+        scenario: 说服业务部门采纳新流程
+      - role: 律师
+        scenario: 在调解中推动双方达成和解
+    question_types:
+      - type: behavioral
+        purpose: 验证谈判/说服真实案例
+        template_hint: "描述一次你需要说服他人接受你的方案的经历"
+      - type: situational
+        purpose: 考察谈判策略
+        template_hint: "如果对方坚决不同意你的核心条件，你会怎么办？"
+    evaluation_points:
+      positive_signals:
+        - 了解对方利益和底线
+        - 有备选方案和让步空间规划
+        - 用数据和逻辑支撑，而非仅靠态度
+      negative_signals:
+        - 单向施压，无双向理解
+        - 无 preparation，临场应对混乱
+        - 轻易放弃核心利益
+      key_questions_for_interviewer:
+        - 对方的顾虑是什么？你怎么回应？
+        - 最终达成什么结果？
+
+  - id: comm_written_documentation
+    dimension: communication
+    name: 书面沟通与专业文档
+    description: 撰写清晰、准确、符合规范的书面材料
+    industry_examples:
+      - role: 公务员
+        scenario: 撰写公文、调研报告
+      - role: 律师
+        scenario: 起草法律意见书
+      - role: 质量工程师
+        scenario: 编写 SOP、检验报告
+      - role: 研究员
+        scenario: 撰写研究报告
+    question_types:
+      - type: behavioral
+        purpose: 验证文档撰写经验
+        template_hint: "请介绍你写过最重要的一份专业文档，你是如何组织的？"
+      - type: knowledge
+        purpose: 考察对文档规范的理解
+        template_hint: "你认为一份好的 {报告/方案/记录} 应该具备哪些要素？"
+    evaluation_points:
+      positive_signals:
+        - 文档结构清晰，逻辑完整
+        - 关注受众需求和可读性
+        - 提及审核、版本管理等规范流程
+      negative_signals:
+        - 无法举例具体文档
+        - 忽视准确性或规范性
+        - 文档与行动脱节
+      key_questions_for_interviewer:
+        - 这份文档的读者是谁？
+        - 如何保证信息准确无误？
+
+  # ─── 分析维度 ───────────────────────────────────────────
+
+  - id: anal_data_metrics
+    dimension: analysis
+    name: 数据分析与指标解读
+    description: 收集、处理数据，提取洞察，支持决策
+    industry_examples:
+      - role: 基金经理
+        scenario: 分析财务数据、行业数据做投资决策
+      - role: 运营分析师
+        scenario: 解读业务指标，发现异常
+      - role: 临床数据管理员
+        scenario: 分析患者数据支持质量改进
+      - role: 生产统计员
+        scenario: 分析产线数据，追踪良率与效率
+    question_types:
+      - type: situational
+        purpose: 考察数据思维
+        template_hint: "如果 {核心指标} 出现异常波动，你会如何分析？"
+      - type: behavioral
+        purpose: 验证数据驱动决策的真实案例
+        template_hint: "描述一次你用数据发现问题并推动改进的经历"
+    evaluation_points:
+      positive_signals:
+        - 先明确指标定义和基准，再分析
+        - 能区分相关性与因果，避免草率结论
+        - 分析结论有 actionable 建议
+      negative_signals:
+        - 凭直觉判断，无法说明数据来源
+        - 指标定义模糊（如"效果变好了"）
+        - 分析结论与行动脱节
+      key_questions_for_interviewer:
+        - 你关注哪些指标？为什么？
+        - 数据从哪来？如何验证可靠性？
+
+  - id: anal_problem_diagnosis
+    dimension: analysis
+    name: 问题诊断与根因分析
+    description: 面对异常或复杂问题，系统排查，定位根本原因
+    industry_examples:
+      - role: 设备工程师
+        scenario: 排查生产线故障根因
+      - role: 财务审计
+        scenario: 发现账目异常并追溯原因
+      - role: 教学督导
+        scenario: 诊断班级成绩下滑的原因
+      - role: 网络安全工程师
+        scenario: 排查安全事件源头
+    question_types:
+      - type: situational
+        purpose: 核心场景题，考察诊断框架
+        template_hint: "假设 {业务对象} 出现 {异常现象}，你的排查思路是什么？"
+      - type: behavioral
+        purpose: 验证真实诊断经验
+        template_hint: "描述一次你成功定位并解决复杂问题的经历"
+    evaluation_points:
+      positive_signals:
+        - 先界定问题范围，再逐步排查
+        - 使用结构化方法（5Why、鱼骨图、排除法）
+        - 区分表象与根因
+      negative_signals:
+        - 直接跳到解决方案，跳过分析
+        - 思路单一，无备选假设
+        - 归因草率或情绪化
+      key_questions_for_interviewer:
+        - 你如何确认找到了根因？
+        - 有没有走弯路？学到了什么？
+
+  - id: anal_risk_decision
+    dimension: analysis
+    name: 风险评估与损失规避
+    description: 识别潜在威胁与 downside，评估影响与概率，优先防止错误和损失（与 prof_judgment_decision 区分：本标签偏「别做错/少亏」）
+    distinction_from: prof_judgment_decision
+    distinction_note: "anal_risk_decision 关注 downside 与止损；prof_judgment_decision 关注在约束下选最优方案"
+    industry_examples:
+      - role: 风控经理
+        scenario: 评估信贷违约风险，设定止损线
+      - role: 建筑安全员
+        scenario: 识别施工隐患，否决不安全方案
+      - role: 药剂师
+        scenario: 评估用药相互作用与禁忌
+      - role: 合规专员
+        scenario: 识别业务方案的合规红线
+    question_types:
+      - type: situational
+        purpose: 考察风险识别与规避思维
+        template_hint: "如果推进 {方案} 可能存在 {风险类型}，你会如何识别并控制损失？"
+      - type: behavioral
+        purpose: 验证真实的风险防范案例
+        template_hint: "描述一次你提前识别风险并避免更大损失的经历"
+    evaluation_points:
+      positive_signals:
+        - 能列出主要风险及影响程度/概率
+        - 优先考虑最坏情况与止损/缓释措施
+        - 在收益诱惑下仍坚持风险底线
+      negative_signals:
+        - 忽视风险或过度乐观
+        - 只谈收益不谈 downside
+        - 风险分析流于形式，无具体缓释动作
+      key_questions_for_interviewer:
+        - 最大的风险是什么？如何量化？
+        - 如果风险发生，你的 Plan B 是什么？
+
+  - id: anal_business_insight
+    dimension: analysis
+    name: 业务/市场洞察
+    description: 理解行业、市场、客户或业务环境的趋势与机会
+    industry_examples:
+      - role: 行业研究员
+        scenario: 分析行业竞争格局与趋势
+      - role: 零售买手
+        scenario: 洞察消费趋势，选品决策
+      - role: 招生顾问
+        scenario: 分析生源市场变化
+      - role: 农业技术员
+        scenario: 分析市场与气候对种植的影响
+    question_types:
+      - type: knowledge
+        purpose: 考察行业理解深度
+        template_hint: "你如何看待 {所在行业} 未来 1-2 年的主要趋势？"
+      - type: situational
+        purpose: 考察洞察转化为行动
+        template_hint: "如果发现 {市场/政策/客户} 出现新变化，你会如何调整策略？"
+    evaluation_points:
+      positive_signals:
+        - 有具体观察依据（数据/案例/一线经验）
+        - 能区分趋势与噪音
+        - 洞察与岗位/业务有明确关联
+      negative_signals:
+        - 泛泛而谈，无个人判断
+        - 仅复述新闻标题
+        - 洞察与所应聘岗位无关
+      key_questions_for_interviewer:
+        - 你的判断依据是什么？
+        - 这对你当前岗位意味着什么？
+
+  - id: anal_process_optimization
+    dimension: analysis
+    name: 流程分析与优化
+    description: 审视现有流程，发现瓶颈，提出改进方案
+    industry_examples:
+      - role: 精益工程师
+        scenario: 分析产线瓶颈，优化工序
+      - role: 政务改革专员
+        scenario: 简化审批流程，减少群众跑腿
+      - role: 医院流程管理员
+        scenario: 优化患者就诊流程
+      - role: 仓储主管
+        scenario: 优化出入库流程提升效率
+    question_types:
+      - type: behavioral
+        purpose: 验证流程优化真实案例
+        template_hint: "描述一次你优化流程或工作方式的经历，效果如何？"
+      - type: situational
+        purpose: 考察优化思维
+        template_hint: "如果发现 {流程} 效率低下，你会从哪入手分析？"
+    evaluation_points:
+      positive_signals:
+        - 先绘制/理解现状流程，再找瓶颈
+        - 改进有量化或可感知的效果
+        - 考虑改进对相关人员的影响
+      negative_signals:
+        - 仅提想法，未落地
+        - 优化拍脑袋，无现状分析
+        - 忽略变更管理
+      key_questions_for_interviewer:
+        - 优化前后的关键差异是什么？
+        - 如何衡量优化效果？
+
+  - id: anal_creative_thinking
+    dimension: analysis
+    name: 创新与设计思维
+    description: 在约束下提出新颖方案、优化体验或创造新价值；适用于需要创意产出与方案设计的岗位
+    industry_examples:
+      - role: 视觉设计师
+        scenario: 为品牌活动设计主视觉，平衡创意与品牌规范
+      - role: 营销策划
+        scenario: 策划破圈传播方案，在预算有限下提升曝光
+      - role: 研发工程师
+        scenario: 提出新算法/结构方案解决性能瓶颈
+      - role: 产品策划
+        scenario: 设计新功能方案，验证用户价值与可行性
+    question_types:
+      - type: situational
+        purpose: 考察创意发散与收敛能力
+        template_hint: "如果需要在 {约束条件} 下为 {目标对象} 提出一个新颖方案，你会如何思考？"
+      - type: behavioral
+        purpose: 验证真实创新案例
+        template_hint: "描述一次你提出创新方案并被采纳的经历，创新点是什么？"
+    evaluation_points:
+      positive_signals:
+        - 能先理解问题与用户/业务需求，再发想方案
+        - 创意有依据，非纯噱头；能说明验证或落地路径
+        - 能权衡创新性与可行性、成本
+      negative_signals:
+        - 只有空泛创意，无执行路径
+        - 忽视约束条件或目标受众
+        - 无法说清与现有方案的差异
+      key_questions_for_interviewer:
+        - 你如何验证这个创意有效？
+        - 如果资源减半，你会如何调整方案？
+
+  # ─── 执行维度 ───────────────────────────────────────────
+
+  - id: exec_project_delivery
+    dimension: execution
+    name: 项目与任务交付
+    description: 在约束条件下完成指定任务或项目，保障交付质量与进度
+    industry_examples:
+      - role: 建筑工程师
+        scenario: 按图纸和工期完成结构施工管理
+      - role: 活动执行
+        scenario: 策划并落地大型活动
+      - role: 软件实施顾问
+        scenario: 按里程碑交付系统上线
+      - role: 护士
+        scenario: 完成患者护理计划执行与记录
+    question_types:
+      - type: behavioral
+        purpose: 验证交付经验（STAR 深挖主战场）
+        template_hint: "请详细描述你负责的一个项目/任务，从启动到交付的全过程"
+      - type: situational
+        purpose: 考察交付异常处理
+        template_hint: "如果项目中途发现无法按原计划交付，你会怎么做？"
+    evaluation_points:
+      positive_signals:
+        - 角色清晰，有具体交付物描述
+        - 有进度管理和里程碑意识
+        - 能描述遇到的障碍及应对
+      negative_signals:
+        - 职责模糊，"参与"但无具体贡献
+        - 只有开头和结果，缺少过程
+        - 延期/质量问题无反思
+      key_questions_for_interviewer:
+        - 你的具体交付物是什么？
+        - 最大的挑战是什么？怎么解决的？
+
+  - id: exec_compliance_standard
+    dimension: execution
+    name: 流程执行与标准遵从
+    description: 严格按照规程、制度、标准执行工作，不随意变通
+    industry_examples:
+      - role: 护士
+        scenario: 遵循护理操作规范与感染控制标准
+      - role: 银行柜员
+        scenario: 严格执行业务操作规程
+      - role: 食品质检员
+        scenario: 按检验标准执行检测流程
+      - role: 公务员
+        scenario: 按程序办理行政审批
+    question_types:
+      - type: behavioral
+        purpose: 验证规范执行的真实场景
+        template_hint: "描述一次你在严格执行规范时面临压力的经历"
+      - type: situational
+        purpose: 考察规范与效率的权衡
+        template_hint: "如果时间紧迫，有人建议跳过某个步骤，你会怎么做？"
+    evaluation_points:
+      positive_signals:
+        - 理解规范背后的原因（安全/合规/质量）
+        - 在压力下仍坚持关键标准
+        - 能提出在合规前提下的效率改进
+      negative_signals:
+        - 随意跳过关键步骤
+        - 不了解规范内容
+        - 把合规视为障碍而非保障
+      key_questions_for_interviewer:
+        - 这个规范/标准是什么？为什么重要？
+        - 有没有例外情况？如何处理？
+
+  - id: exec_quality_control
+    dimension: execution
+    name: 质量管控与细节管理
+    description: 关注工作成果的质量标准，主动检查、纠正偏差
+    industry_examples:
+      - role: 土木质量监理
+        scenario: 检查施工质量，出具整改通知
+      - role: 编辑
+        scenario: 审核稿件的内容与格式质量
+      - role: 药品生产 QC
+        scenario: 监控生产过程中的质量指标
+      - role: 教师
+        scenario: 把控教案与教学效果
+    question_types:
+      - type: behavioral
+        purpose: 验证质量意识的真实案例
+        template_hint: "描述一次你发现并纠正质量问题的经历"
+      - type: situational
+        purpose: 考察质量标准判断
+        template_hint: "如果发现产出质量不达标但交付时间已到，你怎么处理？"
+    evaluation_points:
+      positive_signals:
+        - 有明确的质量标准或检查清单
+        - 主动发现问题，而非被动接收
+        - 有预防性措施，而非仅事后修复
+      negative_signals:
+        - 对质量问题视而不见
+        - 质量标准模糊或缺失
+        - 仅关注速度忽略质量
+      key_questions_for_interviewer:
+        - 你用什么标准判断质量？
+        - 问题发现后如何跟进闭环？
+
+  - id: exec_time_pressure
+    dimension: execution
+    name: 时间管理与抗压执行
+    description: 在 deadline 和多任务并行下，保持效率与稳定输出
+    industry_examples:
+      - role: 急诊护士
+        scenario: 高峰期同时处理多个患者需求
+      - role: 记者
+        scenario: 截稿前完成采访与写作
+      - role: 会计
+        scenario: 月末结账期高强度工作
+      - role: 电商运营
+        scenario: 大促期间多线并行
+    question_types:
+      - type: behavioral
+        purpose: 验证高压场景真实经历
+        template_hint: "描述一次你在高压/多任务下完成工作的经历"
+      - type: situational
+        purpose: 考察优先级与抗压策略
+        template_hint: "如果同时有三个紧急任务，你会怎么安排？"
+    evaluation_points:
+      positive_signals:
+        - 有具体的优先级和时间管理方法
+        - 高压下仍保持基本质量
+        - 能识别何时需要求助或升级
+      negative_signals:
+        - 高压下完全混乱
+        - 频繁遗漏或拖延
+        - 无方法论，仅靠"硬扛"
+      key_questions_for_interviewer:
+        - 你如何排序这三件事？
+        - 如果仍然来不及，你会怎么办？
+
+  - id: exec_emergency_response
+    dimension: execution
+    name: 应急响应与危机处理
+    description: 面对突发状况，快速判断、采取行动、控制影响
+    industry_examples:
+      - role: 护士/医生
+        scenario: 患者突发状况的应急处理
+      - role: 安全生产员
+        scenario: 工厂事故的即时响应
+      - role: 公关专员
+        scenario: 负面舆情的危机应对
+      - role:  IT 运维
+        scenario: 系统故障的应急恢复
+    question_types:
+      - type: behavioral
+        purpose: 验证真实应急经历
+        template_hint: "描述一次你处理突发紧急事件的经历"
+      - type: situational
+        purpose: 考察应急思维
+        template_hint: "如果工作中突然发生 {紧急事件}，你的第一步是什么？"
+    evaluation_points:
+      positive_signals:
+        - 第一反应是评估安全/影响范围
+        - 行动有优先级（先止损，再排查）
+        - 事后有复盘与预防改进
+      negative_signals:
+        - 慌乱无序，缺少第一步
+        - 隐瞒或延迟上报
+        - 无事后复盘
+      key_questions_for_interviewer:
+        - 你首先做了什么？为什么？
+        - 事后如何防止再次发生？
+
+  - id: exec_adaptability_resilience
+    dimension: execution
+    name: 适应力与韧性
+    description: 在环境变化、组织变革或跨行业转型中快速调整并持续产出；适用于创业公司、变革期组织及职业转换场景
+    industry_examples:
+      - role: 创业公司早期员工
+        scenario: 角色频繁变化，从执行到管理快速切换
+      - role: 制造业转型项目负责人
+        scenario: 工厂数字化改造中适应新流程与工具
+      - role: 跨行业求职者
+        scenario: 从教育行业转入企业培训岗，迁移既往能力
+      - role: 并购整合期经理
+        scenario: 在组织合并、文化差异中稳定团队交付
+    question_types:
+      - type: behavioral
+        purpose: 验证适应与韧性真实经历
+        template_hint: "描述一次你面临重大变化（组织/角色/行业）并成功适应的经历"
+      - type: situational
+        purpose: 考察变化中的应对策略
+        template_hint: "如果入职后三个月内岗位职责发生重大调整，你会怎么做？"
+    evaluation_points:
+      positive_signals:
+        - 能具体描述变化内容与自己的调整动作
+        - 在不确定性中仍能保持交付或学习节奏
+        - 有从挫折中恢复并总结经验的能力
+      negative_signals:
+        - 对变化表现出僵化或抱怨，无应对行动
+        - 无法举例任何适应经历
+        - 将失败完全归因于环境，无自我反思
+      key_questions_for_interviewer:
+        - 变化中最难的是什么？你怎么克服？
+        - 这段经历对你后续工作方式有什么影响？
+
+  # ─── 专业维度 ───────────────────────────────────────────
+
+  - id: prof_domain_knowledge
+    dimension: professional
+    name: 领域核心专业知识
+    description: 岗位所需的理论基础、行业知识、专业概念理解
+    industry_examples:
+      - role: 护士
+        scenario: 基础护理知识、常见疾病护理要点
+      - role: 基金经理
+        scenario: 宏观经济、估值方法、行业研究框架
+      - role: 建筑工程师
+        scenario: 结构力学、建筑材料、施工规范
+      - role: 教师
+        scenario: 学科知识、教学法、儿童发展理论
+    question_types:
+      - type: knowledge
+        purpose: 验证专业基础
+        template_hint: "请谈谈你对 {岗位核心专业概念} 的理解"
+      - type: situational
+        purpose: 考察知识的应用
+        template_hint: "在 {专业场景} 中，你会如何运用 {专业知识}？"
+    evaluation_points:
+      positive_signals:
+        - 概念理解准确，能用自己的话解释
+        - 能结合实践举例
+        - 知道知识的边界（什么懂、什么需要查/问）
+      negative_signals:
+        - 基本概念错误或混淆
+        - 只会背概念，不会应用
+        - 对专业领域明显无知
+      key_questions_for_interviewer:
+        - 能举一个实际应用的例子吗？
+        - 这个领域的最新变化你了解吗？
+
+  - id: prof_technical_operation
+    dimension: professional
+    name: 专业技术/操作能力
+    description: 完成岗位所需的实际操作、工具使用、技术执行
+    industry_examples:
+      - role: 护士
+        scenario: 静脉穿刺、伤口护理等操作技能
+      - role: 程序员
+        scenario: 编程语言、框架、调试能力
+      - role: 电工
+        scenario: 电路安装与故障检修
+      - role: 会计
+        scenario: 财务软件操作、报表编制
+    question_types:
+      - type: behavioral
+        purpose: 验证实际操作经验
+        template_hint: "描述一次你运用 {专业技能/工具} 完成工作的经历"
+      - type: knowledge
+        purpose: 考察工具/方法的掌握
+        template_hint: "你常用的 {工具/方法} 有哪些？在什么场景下使用？"
+    evaluation_points:
+      positive_signals:
+        - 能描述具体操作步骤和注意事项
+        - 工具/方法选择有理由
+        - 有效率和质量意识
+      negative_signals:
+        - 只列工具名，无使用经验
+        - 操作规范意识薄弱
+        - 技能与简历描述不符
+      key_questions_for_interviewer:
+        - 具体怎么操作的？
+        - 有没有遇到过操作失误？怎么处理的？
+
+  - id: prof_regulation_compliance
+    dimension: professional
+    name: 法规标准与合规意识
+    description: 了解并遵守行业法规、国家标准、内部制度
+    industry_examples:
+      - role: 金融从业者
+        scenario: 了解证券法、反洗钱规定
+      - role: 建筑师
+        scenario: 遵守建筑法规与消防规范
+      - role: 药师
+        scenario: 遵循药品管理法规
+      - role: 公务员
+        scenario: 遵守行政程序法与廉政规定
+    question_types:
+      - type: knowledge
+        purpose: 验证法规了解程度
+        template_hint: "你认为 {岗位} 需要重点关注哪些法规或标准？"
+      - type: situational
+        purpose: 考察合规冲突处理
+        template_hint: "如果业务需求与合规要求冲突，你会怎么处理？"
+    evaluation_points:
+      positive_signals:
+        - 能列举与岗位直接相关的关键法规/标准
+        - 合规意识内化为工作习惯
+        - 冲突时有明确的 escalation 路径
+      negative_signals:
+        - 对基本法规一无所知
+        - 认为合规是"别人的事"
+        - 愿意为了业绩/效率违规
+      key_questions_for_interviewer:
+        - 违反这条规定会有什么后果？
+        - 你有没有遇到过合规灰色地带？
+
+  - id: prof_judgment_decision
+    dimension: professional
+    name: 专业判断与最优决策
+    description: 基于专业知识和经验，在复杂或不确定情况下选择较优方案、达成目标（与 anal_risk_decision 区分：本标签偏「做对/做好」）
+    distinction_from: anal_risk_decision
+    distinction_note: "prof_judgment_decision 关注在约束下选最优路径；anal_risk_decision 关注识别并规避损失"
+    industry_examples:
+      - role: 医生
+        scenario: 综合症状与检查结果，选择最佳治疗方案
+      - role: 法官/律师
+        scenario: 在适用法律中选择最契合案情的处理路径
+      - role: 投资分析师
+        scenario: 在信息不完整时给出较优资产配置建议
+      - role: 结构工程师
+        scenario: 在成本与安全之间选择最优结构方案
+    question_types:
+      - type: situational
+        purpose: 考察专业场景下的最优决策
+        template_hint: "在 {专业场景} 中，有 {N} 种可行方案，你会如何比较并选出较优解？"
+      - type: behavioral
+        purpose: 验证真实专业判断案例
+        template_hint: "描述一次你在不确定条件下做出重要专业判断并达成目标的经历"
+    evaluation_points:
+      positive_signals:
+        - 判断有专业依据，能说明比较维度与取舍理由
+        - 能说明不确定性与备选方案
+        - 愿意在必要时寻求 second opinion；决策结果可复盘
+      negative_signals:
+        - 过度自信，忽视不确定性
+        - 判断依据不充分或无法比较方案
+        - 只谈规避损失，不谈目标达成
+      key_questions_for_interviewer:
+        - 你为什么认为这个方案较优？
+        - 如果事后证明不是最优，你会怎么调整？
+
+  - id: prof_continuous_learning
+    dimension: professional
+    name: 持续学习与技术更新
+    description: 主动跟进专业领域的新知识、新技术、新规范
+    industry_examples:
+      - role: 护士
+        scenario: 学习新护理指南、新设备操作
+      - role: 工程师
+        scenario: 跟进新技术标准和新材料
+      - role: 教师
+        scenario: 学习新课标、新教学方法
+      - role: 金融分析师
+        scenario: 跟踪新的监管政策和分析工具
+    question_types:
+      - type: behavioral
+        purpose: 验证学习习惯
+        template_hint: "最近一年你自学或进修了什么？怎么学的？用在哪里了？"
+      - type: knowledge
+        purpose: 考察行业动态关注
+        template_hint: "你通过什么渠道保持对 {专业领域} 的更新？"
+    evaluation_points:
+      positive_signals:
+        - 有具体的学习案例和方法
+        - 学习与应用形成闭环
+        - 有系统的信息获取渠道
+      negative_signals:
+        - 无法举例任何学习行为
+        - 专业领域明显停滞
+        - 学习仅停留在"感兴趣"
+      key_questions_for_interviewer:
+        - 学了什么？怎么验证学会了？
+        - 对当前岗位有什么帮助？
+
+  - id: prof_ethics_integrity
+    dimension: professional
+    name: 专业伦理与职业操守
+    description: 在利益冲突、道德困境中坚守职业底线
+    industry_examples:
+      - role: 医生
+        scenario: 保护患者隐私、拒绝不当利益
+      - role: 审计师
+        scenario: 独立客观，不受客户影响
+      - role: 记者
+        scenario: 新闻真实性与消息源保护
+      - role: 公务员
+        scenario: 廉洁自律，不徇私情
+    question_types:
+      - type: situational
+        purpose: 考察伦理底线
+        template_hint: "如果你发现 {同事/上级} 有违规行为，你会怎么做？"
+      - type: behavioral
+        purpose: 验证真实伦理选择
+        template_hint: "描述一次你在利益与原则之间做选择的经历"
+    evaluation_points:
+      positive_signals:
+        - 有明确的伦理原则
+        - 在压力下仍坚持底线
+        - 知道正确的 reporting 渠道
+      negative_signals:
+        - 对明显违规表示"无所谓"
+        - 愿意为了利益/关系妥协
+        - 不知道如何处理伦理困境
+      key_questions_for_interviewer:
+        - 你为什么这样选择？
+        - 如果因此受到不公正对待呢？
+
+# ═══════════════════════════════════════════════════════════
+# JD 关键词 → 能力标签 映射规则（供解析引擎使用）
+# ═══════════════════════════════════════════════════════════
+keyword_mapping_rules:
+  # 规则格式: keywords[] → competency_id, priority_weight
+  - keywords: ["团队管理", "带人", "带领团队", "人员管理", "下属"]
+    maps_to: mgmt_team_leadership
+    weight: 1.0
+  - keywords: ["绩效", "KPI", "考核", "目标管理", "OKR"]
+    maps_to: mgmt_goal_performance
+    weight: 1.0
+  - keywords: ["优先级", "资源分配", "排期", "统筹"]
+    maps_to: mgmt_resource_priority
+    weight: 0.9
+  - keywords: ["变革", "转型", "流程再造", "推动落地"]
+    maps_to: mgmt_change_driving
+    weight: 0.9
+  - keywords: ["带教", "辅导", "培训新人", "onboarding", "知识沉淀", "师带徒"]
+    maps_to: mgmt_coaching_knowledge
+    weight: 0.8
+  - keywords: ["协调", "跨部门", "沟通协作", "对接"]
+    maps_to: comm_cross_functional
+    weight: 0.8
+  - keywords: ["客户", "患者", "用户", "服务对象", "投诉处理"]
+    maps_to: comm_customer_service
+    weight: 0.8
+  - keywords: ["汇报", "演讲", "表达", "Presentation"]
+    maps_to: comm_structured_expression
+    weight: 0.7
+  - keywords: ["谈判", "商务", "说服", "影响"]
+    maps_to: comm_negotiation_influence
+    weight: 0.8
+  - keywords: ["文档", "报告", "公文", "撰写"]
+    maps_to: comm_written_documentation
+    weight: 0.7
+  - keywords: ["数据分析", "数据驱动", "BI", "数据看板"]
+    maps_to: anal_data_metrics
+    weight: 0.9
+  - keywords: ["SQL", "数据库查询"]
+    maps_to: prof_technical_operation
+    weight: 0.8
+  - keywords: ["Excel", "表格", "透视表"]
+    maps_to: prof_technical_operation
+    weight: 0.7
+  - keywords: ["统计", "统计学", "概率"]
+    maps_to: anal_data_metrics
+    weight: 0.8
+  - keywords: ["排查", "根因", "问题分析", "故障诊断"]
+    maps_to: anal_problem_diagnosis
+    weight: 0.9
+  - keywords: ["风险", "风控", "止损", "隐患", "合规审查"]
+    maps_to: anal_risk_decision
+    weight: 0.9
+  - keywords: ["行业研究", "市场分析", "竞品", "趋势"]
+    maps_to: anal_business_insight
+    weight: 0.8
+  - keywords: ["流程优化", "效率提升", "精益", "改进"]
+    maps_to: anal_process_optimization
+    weight: 0.8
+  - keywords: ["创新", "创意", "设计思维", "方案设计", "策划"]
+    maps_to: anal_creative_thinking
+    weight: 0.8
+  - keywords: ["项目", "交付", "落地", "实施"]
+    maps_to: exec_project_delivery
+    weight: 0.9
+  - keywords: ["规范", "标准", "SOP", "操作规程", "制度"]
+    maps_to: exec_compliance_standard
+    weight: 0.9
+  - keywords: ["质量", "质检", "品控", "QA"]
+    maps_to: exec_quality_control
+    weight: 0.9
+  - keywords: ["抗压", "多任务", "deadline", "高强度"]
+    maps_to: exec_time_pressure
+    weight: 0.7
+  - keywords: ["应急", "突发", "危机", "紧急"]
+    maps_to: exec_emergency_response
+    weight: 0.9
+  - keywords: ["适应", "韧性", "变革期", "跨行业", "快速变化", "转型期"]
+    maps_to: exec_adaptability_resilience
+    weight: 0.8
+  - keywords: ["专业知识", "理论基础", "学科背景", "学历要求"]
+    maps_to: prof_domain_knowledge
+    weight: 1.0
+  - keywords: ["操作技能", "实操", "动手", "技术能力"]
+    maps_to: prof_technical_operation
+    weight: 1.0
+  - keywords: ["法规", "合规", "持证", "资质", "许可证"]
+    maps_to: prof_regulation_compliance
+    weight: 1.0
+  - keywords: ["专业判断", "择优", "方案比选", "最优方案"]
+    maps_to: prof_judgment_decision
+    weight: 0.9
+  - keywords: ["决策", "评估意见"]
+    maps_to: prof_judgment_decision
+    weight: 0.7
+    note: "若上下文含风险/止损/隐患等词，优先映射 anal_risk_decision"
+  - keywords: ["学习", "进修", "培训", "证书", "持续更新"]
+    maps_to: prof_continuous_learning
+    weight: 0.7
+  - keywords: ["职业道德", "廉洁", "诚信", "保密"]
+    maps_to: prof_ethics_integrity
+    weight: 0.8
+
+# 未匹配关键词的兜底策略
+unmatched_keyword_fallback:
+  action: llm_classify  # 调用 LLM 将未匹配句映射到最近的 competency_id
+  confidence_threshold: 0.6  # 低于此置信度标记为 custom_requirement
+  custom_requirement_handling: generate_dedicated_question
+
+# anal_risk_decision 与 prof_judgment_decision 消歧规则
+competency_disambiguation:
+  - pair: [anal_risk_decision, prof_judgment_decision]
+    rule: "JD 句含「风险/止损/隐患/合规红线/避免损失」→ anal_risk_decision；含「择优/方案比选/最优/专业判断/达成目标」→ prof_judgment_decision"
+    fallback: llm_classify
